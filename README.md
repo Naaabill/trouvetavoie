@@ -76,3 +76,21 @@ Cloudflare CLI authentication is required first:
 ```bash
 npx wrangler login
 ```
+
+## Onisep
+
+Store your Onisep developer credentials as Cloudflare secrets:
+
+```bash
+npx wrangler secret put ONISEP_EMAIL
+npx wrangler secret put ONISEP_PASSWORD
+```
+
+The Worker exposes a backend-only test route:
+
+```text
+/api/onisep/auth-status
+```
+
+This route authenticates against Onisep, caches the returned token in the Worker isolate,
+and returns only the auth status and expiry time.

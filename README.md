@@ -94,3 +94,35 @@ The Worker exposes a backend-only test route:
 
 This route authenticates against Onisep, caches the returned token in the Worker isolate,
 and returns only the auth status and expiry time.
+
+## Gemini chat
+
+The chatbot calls Gemini from the Cloudflare Worker, so the API key stays server-side.
+
+Local development:
+
+1. Open `.dev.vars`
+2. Add:
+
+```text
+GEMINI_API_KEY=your-gemini-api-key
+GEMINI_MODEL=gemini-3.5-flash
+```
+
+Production / deployed Worker:
+
+```bash
+npx wrangler secret put GEMINI_API_KEY
+```
+
+Optional model override:
+
+```bash
+npx wrangler secret put GEMINI_MODEL
+```
+
+The app exposes the Worker route:
+
+```text
+/api/chat/gemini
+```
